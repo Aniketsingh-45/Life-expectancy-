@@ -124,7 +124,7 @@ col1, col2 = st.columns([1, 1.5])
 
 with col1:
     st.subheader("Your Input Summary")
-    st.dataframe(input_df.T.rename(columns={0: "Value"}), use_container_width=True)
+    st.dataframe(input_df.T.rename(columns={0: "Value"}), width="stretch")
 
 with col2:
     st.subheader("Prediction Dashboard")
@@ -156,6 +156,8 @@ with col2:
     ))
     
     fig.update_layout(height=400, margin=dict(l=20, r=20, t=50, b=20))
-    st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, width="stretch")
     
     st.success(f"🌟 **Expected Life Expectancy: {prediction:.2f} years**")
+
+
