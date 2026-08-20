@@ -1,5 +1,10 @@
 # 🌍 Life Expectancy Predictor
 
+![Python Version](https://img.shields.io/badge/python-3.9%2B-blue.svg)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.61%2B-FF4B4B.svg)
+![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.6%2B-F7931E.svg)
+![Docker](https://img.shields.io/badge/Docker-Supported-2496ED.svg)
+
 An interactive machine learning web application built with **Streamlit**, **Pandas**, **Plotly**, and **scikit-learn** that predicts the life expectancy of a country's population based on various health, demographic, and socioeconomic indicators.
 
 ---
@@ -11,18 +16,20 @@ An interactive machine learning web application built with **Streamlit**, **Pand
 - **Dynamic Visualizations**: Beautiful, interactive gauge chart built with **Plotly** to visually represent the predicted life expectancy against safety thresholds.
 - **Side-by-Side Analysis**: Compare input configurations in a structured table format next to the prediction gauge.
 - **Robust Model Accuracy**: High-accuracy model ($R^2 \approx 0.9669$, $MAE \approx 1.11$ years) trained on historical World Health Organization (WHO) datasets.
+- **Docker Ready**: Fully containerized application for easy deployment across environments.
 
 ---
 
 ## 📂 Project Structure
 
-- [app.py](file:///c:/Users/Aniket%20Singh/Downloads/life-expectancy/life_expectancy_app/app.py): The main Streamlit web application. Contains the frontend layout, real-time model invocation, and Plotly visualization.
-- [train_with_RF (1).ipynb](file:///c:/Users/Aniket%20Singh/Downloads/life-expectancy/life_expectancy_app/train_with_RF%20(1).ipynb): Jupyter notebook containing data preprocessing, exploratory analysis, and training of the Random Forest model.
-- [Doing_XGboost.ipynb](file:///c:/Users/Aniket%20Singh/Downloads/life-expectancy/life_expectancy_app/Doing_XGboost.ipynb): Jupyter notebook detailing model comparison and experiments using the XGBoost algorithm.
+- `app.py`: The main Streamlit web application. Contains the frontend layout, real-time model invocation, and Plotly visualization.
+- `train_with_RF (1).ipynb`: Jupyter notebook containing data preprocessing, exploratory analysis, and training of the Random Forest model.
+- `Doing_XGboost.ipynb`: Jupyter notebook detailing model comparison and experiments using the XGBoost algorithm.
 - `life-expectancy-model.pkl`: Serialized pre-trained Random Forest model loaded by the Streamlit application.
 - `Life Expectancy Data.csv`: Raw dataset containing global country health statistics (sourced from WHO/Kaggle).
 - `life_expectancy_clean.csv`: Preprocessed dataset used for model training and testing.
-- [requirements.txt](file:///c:/Users/Aniket%20Singh/Downloads/life-expectancy/life_expectancy_app/requirements.txt): Python package requirements.
+- `requirements.txt`: Python package requirements.
+- `DockerFile`: Docker configuration to run the Streamlit app in an isolated container.
 
 ---
 
@@ -75,14 +82,16 @@ The final model deployed in `app.py` is a **Random Forest Regressor** trained on
 
 ## 🛠️ Installation & Setup
 
-Follow these steps to run the interactive dashboard locally:
+You can run this application either locally using Python or via Docker.
 
-### 1. Clone/Navigate to the Repository
+### Option 1: Running Locally (Python)
+
+#### 1. Clone/Navigate to the Repository
 ```bash
 cd life_expectancy_app
 ```
 
-### 2. Set Up a Virtual Environment (Recommended)
+#### 2. Set Up a Virtual Environment (Recommended)
 ```bash
 python -m venv venv
 # On Windows:
@@ -91,16 +100,31 @@ venv\Scripts\activate
 source venv/bin/activate
 ```
 
-### 3. Install Dependencies
+#### 3. Install Dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Run the Streamlit App
+#### 4. Run the Streamlit App
 ```bash
 streamlit run app.py
 ```
 This will start the local server and open the application in your default web browser (typically at `http://localhost:8501`).
+
+### Option 2: Running with Docker 🐳
+
+If you have Docker installed, you can easily build and run the app without setting up a local Python environment.
+
+#### 1. Build the Docker Image
+```bash
+docker build -t life-expectancy-app -f DockerFile .
+```
+
+#### 2. Run the Docker Container
+```bash
+docker run -p 8501:8501 life-expectancy-app
+```
+Access the application by navigating to `http://localhost:8501` in your browser.
 
 ---
 
@@ -112,3 +136,13 @@ This will start the local server and open the application in your default web br
    - 🔴 **Red (30–55 years)**: Critical / High Risk
    - 🟡 **Yellow (55–75 years)**: Moderate
    - 🟢 **Green (75–95 years)**: Safe / High Life Expectancy
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome! Feel free to open an issue or submit a pull request if you'd like to improve the model, add new features, or fix bugs.
+
+## 📝 License
+
+This project is open-source and available under the MIT License.
