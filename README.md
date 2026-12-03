@@ -126,6 +126,15 @@ docker run -p 8501:8501 life-expectancy-app
 ```
 Access the application by navigating to `http://localhost:8501` in your browser.
 
+### Option 3: Deploy on Streamlit Community Cloud
+
+1. Push this project to a GitHub repository. Keep `app.py`, `requirements.txt`, and `life-expectancy-model.pkl` in the repository; the model file must be beside `app.py`.
+2. Sign in at [Streamlit Community Cloud](https://share.streamlit.io/) and select **Create app**.
+3. Choose the GitHub repository and branch, then set **Main file path** to `app.py`.
+4. In **Advanced settings**, choose Python 3.12, then deploy.
+
+The scikit-learn version is pinned in `requirements.txt` to match the version used to save the model. For details, see the [Community Cloud deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
+
 ---
 
 ## 💡 How to Use

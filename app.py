@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import streamlit as st
 import pandas as pd
 # pyright: ignore[reportMissingImports]
@@ -44,16 +46,17 @@ st.write("Explore how different health and economic metrics impact life expectan
 # ---------------------------------------------------------
 # 2. Load Trained Model
 # ---------------------------------------------------------
+MODEL_PATH = Path(__file__).resolve().with_name("life-expectancy-model.pkl")
+
 @st.cache_resource
 def load_model():
-    # Update filename to match the actual file in the directory
-    return joblib.load('life-expectancy-model.pkl')
+    return joblib.load(MODEL_PATH)
 
-try:
-    model = load_model()
-except Exception as e:
-    st.error(f"Failed to load model file. Make sure 'life-expectancy-model.pkl' is in the project folder.\nDetails: {e}")
+if not MODEL_PATH.is_file():
+    st.error("Model file 'life-expectancy-model.pkl' is missing. Keep it beside app.py.")
     st.stop()
+
+model = load_model()
 
 # ---------------------------------------------------------
 # 3. Interactive User Input Form (Sidebar & Main Area)
