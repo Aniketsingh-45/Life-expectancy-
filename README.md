@@ -11,10 +11,10 @@ An interactive machine learning web application built with **Streamlit**, **Pand
 
 ## 🚀 Features
 
-- **Interactive UI/UX**: Easily adjust various metrics like GDP, education, immunizations, and demographics via Streamlit sliders and input forms.
-- **Real-time Predictions**: Instant predictions using a trained Random Forest Regressor model.
-- **Dynamic Visualizations**: Beautiful, interactive gauge chart built with **Plotly** to visually represent the predicted life expectancy against safety thresholds.
-- **Side-by-Side Analysis**: Compare input configurations in a structured table format next to the prediction gauge.
+- **Guided profile builder**: Explore 19 indicators in four categories, with illustrative starting profiles to make comparisons quick.
+- **On-demand predictions**: Adjust inputs together and update the estimate when ready using the trained Random Forest Regressor.
+- **Clear result dashboard**: Review the estimate and a simple Plotly gauge without implying unsupported risk categories.
+- **Exportable input summary**: Review the complete profile and download its inputs and prediction as a CSV.
 - **Robust Model Accuracy**: High-accuracy model ($R^2 \approx 0.9669$, $MAE \approx 1.11$ years) trained on historical World Health Organization (WHO) datasets.
 - **Docker Ready**: Fully containerized application for easy deployment across environments.
 
@@ -22,7 +22,7 @@ An interactive machine learning web application built with **Streamlit**, **Pand
 
 ## 📂 Project Structure
 
-- `app.py`: The main Streamlit web application. Contains the frontend layout, real-time model invocation, and Plotly visualization.
+- `app.py`: The main Streamlit web application. Contains the guided input form, model invocation, and Plotly visualization.
 - `train_with_RF (1).ipynb`: Jupyter notebook containing data preprocessing, exploratory analysis, and training of the Random Forest model.
 - `Doing_XGboost.ipynb`: Jupyter notebook detailing model comparison and experiments using the XGBoost algorithm.
 - `life-expectancy-model.pkl`: Serialized pre-trained Random Forest model loaded by the Streamlit application.
@@ -133,18 +133,16 @@ Access the application by navigating to `http://localhost:8501` in your browser.
 3. Choose the GitHub repository and branch, then set **Main file path** to `app.py`.
 4. In **Advanced settings**, choose Python 3.12, then deploy.
 
-The scikit-learn version is pinned in `requirements.txt` to match the version used to save the model. For details, see the [Community Cloud deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
+App dependencies are pinned in `requirements.txt` for repeatable installs. Keep the Community Cloud Python version set to 3.12 so pandas and scikit-learn install from prebuilt wheels instead of taking the slow source-build path. The Docker image uses the same Python version and excludes notebooks, datasets, and local environments from its build context. For details, see the [Community Cloud deployment guide](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy).
 
 ---
 
 ## 💡 How to Use
 
-1. **Adjust Features**: Use the sidebar to tweak parameters. Expanders are grouped logically (e.g., Country Status & Economy, Health & Immunization, Demographics, Lifestyle) for easy navigation.
-2. **Review Inputs**: Check the summary table in the main panel to view your current configuration.
-3. **Analyze Results**: Watch the prediction dashboard update in real-time. The gauge chart indicates the predicted life expectancy in years. A color-coded scale provides instant visual feedback:
-   - 🔴 **Red (30–55 years)**: Critical / High Risk
-   - 🟡 **Yellow (55–75 years)**: Moderate
-   - 🟢 **Green (75–95 years)**: Safe / High Life Expectancy
+1. **Choose a starting profile**: Optionally select an illustrative sample from the sidebar.
+2. **Adjust indicators**: Use the tabs to edit country, health, mortality, and lifestyle inputs.
+3. **Update the estimate**: Submit the form to calculate the life expectancy estimate.
+4. **Review or export**: Open the profile summary to inspect the inputs and download them as a CSV.
 
 ---
 
